@@ -79,7 +79,7 @@ export default function Contact() {
                 {contactChannels.map((item, index) => {
                     const Icon = item.icon;
                     const content = (
-                        <div className="bg-[#16171b] border border-zinc-800/80 hover:border-[#6fc844]/50 rounded-2xl p-5 transition-all duration-300 shadow-lg group h-full flex flex-col justify-center items-center text-center">
+                        <div className="portfolio-card border rounded-2xl p-5 group h-full flex flex-col justify-center items-center text-center hover:-translate-y-1">
                             <div className="p-3 rounded-xl bg-[#121316] border border-zinc-800 group-hover:border-[#6fc844]/40 group-hover:bg-[#6fc844]/10 transition-colors mb-3">
                                 <Icon className="w-5 h-5 text-[#6fc844]" />
                             </div>
@@ -115,7 +115,7 @@ export default function Contact() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
                 viewport={{ once: true }}
-                className="bg-[#16171b] rounded-2xl border border-zinc-800/80 p-6 sm:p-8 shadow-xl"
+                className="portfolio-card rounded-2xl border p-6 sm:p-8"
             >
                 <div className="flex items-center justify-between mb-6 pb-4 border-b border-zinc-800">
                     <h3 className="text-xl font-bold text-white flex items-center gap-2">
@@ -194,7 +194,7 @@ export default function Contact() {
                         <button
                             type="submit"
                             disabled={isSubmitting}
-                            className="w-full sm:w-auto bg-[#6fc844] hover:bg-[#5eb537] text-black font-bold py-3.5 px-8 rounded-xl text-xs sm:text-sm tracking-wide transition-all duration-200 shadow-lg shadow-[#6fc844]/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="portfolio-cta w-full sm:w-auto font-bold py-3.5 px-8 rounded-xl text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             <Send size={15} className={isSubmitting ? "animate-pulse" : ""} />
                             {isSubmitting ? "Sending Message..." : "Send Message"}

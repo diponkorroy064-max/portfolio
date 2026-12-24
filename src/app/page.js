@@ -13,6 +13,7 @@ export const metadata = {
     "React Developer",
     "Next.js Developer",
     "Software Engineer",
+    "Problem Solver",
     "Portfolio",
     "Dhaka Bangladesh",
   ],

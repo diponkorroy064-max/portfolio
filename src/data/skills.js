@@ -1,7 +1,8 @@
 import { BiCopyright } from "react-icons/bi";
 import { BsTypescript } from "react-icons/bs";
 import { DiMysql, DiPostgresql } from "react-icons/di";
-import { FaHtml5, FaCss3Alt, FaJs, FaReact, FaNodeJs, FaGitAlt, FaGithub, FaFigma,} from "react-icons/fa";
+import { FaHtml5, FaCss3Alt, FaJs, FaReact, FaNodeJs, FaGitAlt, FaGithub, FaFigma, FaUpload } from "react-icons/fa";
+import { TbSchema, TbMailFast } from "react-icons/tb";
 import {
     SiNextdotjs,
     SiTailwindcss,
@@ -19,6 +20,12 @@ import {
     SiHeroui,
     SiRedux,
     SiZod,
+    SiNestjs,
+    SiRedis,
+    SiDocker,
+    SiSharp,
+    SiRender,
+    SiPrisma,
 } from "react-icons/si";
 
 // Official Aceternity UI Logo Icon component
@@ -63,12 +70,19 @@ const skills = [
         items: [
             { name: "Node.js", icon: FaNodeJs },
             { name: "Express.js", icon: SiExpress },
+            { name: "Nest.js", icon: SiNestjs },
             { name: "JWT", icon: SiJsonwebtokens },
             { name: "Better Auth", icon: SiBetterauth },
             { name: "bcrypt", icon: BiCopyright },
             { name: "Firebase", icon: SiFirebase },
             { name: "Redux", icon: SiRedux },
             { name: "Zod", icon: SiZod },
+            { name: "ERD", icon: TbSchema },
+            { name: "Multer", icon: FaUpload },
+            { name: "Sharp", icon: SiSharp },
+            { name: "Redis", icon: SiRedis },
+            { name: "Docker", icon: SiDocker },
+            { name: "Nodemailer", icon: TbMailFast },
         ],
     },
 
@@ -78,6 +92,7 @@ const skills = [
             { name: "MongoDB", icon: SiMongodb },
             { name: "MySQL", icon: DiMysql },
             { name: "PostgreSQL", icon: DiPostgresql },
+            { name: "Prisma", icon: SiPrisma },
         ],
     },
 
@@ -90,6 +105,7 @@ const skills = [
             { name: "Postman", icon: SiPostman },
             { name: "Vercel", icon: SiVercel },
             { name: "Netlify", icon: SiNetlify },
+            { name: "Render", icon: SiRender },
         ],
     },
 ];

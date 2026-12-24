@@ -61,16 +61,17 @@ export default function DashboardLayout() {
   };
 
   return (
-    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#0e0f12] text-white selection:bg-[#6fc844] selection:text-black font-sans relative flex flex-col justify-between">
+    <div className="portfolio-bg min-h-screen lg:h-screen lg:overflow-hidden selection:bg-[#6fc844] selection:text-black font-sans relative flex flex-col justify-between">
       
-      {/* Background Ambient Glows */}
-      <div className="fixed top-10 left-1/4 w-125 h-125 bg-[#6fc844]/5 blur-[170px] rounded-full pointer-events-none -z-10 animate-pulse-slow" />
-      <div className="fixed bottom-10 right-1/4 w-112.5 h-112.5 bg-[#6fc844]/5 blur-[180px] rounded-full pointer-events-none -z-10 animate-pulse-slow" />
+      {/* Background Ambient Glow Orbs */}
+      <div className="fixed -top-24 left-1/5 w-[520px] h-[520px] bg-[#6fc844]/10 blur-[160px] rounded-full pointer-events-none -z-10 animate-pulse-slow" />
+      <div className="fixed -bottom-24 right-1/5 w-[460px] h-[460px] bg-cyan-400/10 blur-[170px] rounded-full pointer-events-none -z-10 animate-pulse-slow" />
+      <div className="fixed top-1/3 -right-24 w-[380px] h-[380px] bg-violet-400/10 blur-[160px] rounded-full pointer-events-none -z-10 animate-pulse-slow" />
 
       {/* ======================================================== */}
       {/* 1. MOBILE HEADER & DRAWER NAVIGATION (Small Devices)     */}
       {/* ======================================================== */}
-      <header className="lg:hidden sticky top-0 z-50 flex items-center justify-between px-5 py-3.5 bg-[#121316]/95 backdrop-blur-md border-b border-zinc-800/80 shrink-0">
+      <header className="portfolio-panel lg:hidden sticky top-0 z-50 flex items-center justify-between px-5 py-3.5 border-b shrink-0">
         <div className="flex items-center gap-3">
           <div className="relative w-9 h-9 rounded-full overflow-hidden border border-[#6fc844]/50">
             <Image
@@ -107,7 +108,7 @@ export default function DashboardLayout() {
             initial={{ opacity: 0, y: -15 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
-            className="lg:hidden sticky top-15.25 z-40 bg-[#121316]/95 backdrop-blur-xl border-b border-zinc-800 px-5 py-4 grid grid-cols-2 gap-2"
+            className="portfolio-panel lg:hidden sticky top-15.25 z-40 border-b px-5 py-4 grid grid-cols-2 gap-2"
           >
             {navTabs.map((tab) => {
               const Icon = tab.icon;
@@ -116,9 +117,9 @@ export default function DashboardLayout() {
                 <button
                   key={tab.id}
                   onClick={() => handleTabChange(tab.id)}
-                  className={`flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                  className={`flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     isActive
-                      ? "bg-[#6fc844] text-black shadow-md shadow-[#6fc844]/20"
+                      ? "nav-pill-active"
                       : "bg-zinc-900/80 text-zinc-400 hover:text-white border border-zinc-800"
                   }`}
                 >
@@ -134,16 +135,16 @@ export default function DashboardLayout() {
       {/* ======================================================== */}
       {/* 2. MAIN DASHBOARD CONTAINER (Desktop Full Screen View)    */}
       {/* ======================================================== */}
-      <div className="w-full max-w-[1600px] mx-auto p-3 sm:p-4 lg:p-4 flex-1 flex flex-col lg:h-full lg:overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 lg:gap-4 items-stretch flex-1 lg:h-full lg:overflow-hidden">
+      <div className="w-full max-w-[1600px] mx-auto p-3 sm:p-4 lg:p-5 flex-1 flex flex-col lg:h-full lg:overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 lg:gap-5 items-stretch flex-1 lg:h-full lg:overflow-hidden">
 
           {/* ======================================================== */}
           {/* LEFT SIDE: FIXED PROFILE SIDEBAR (Never Scrolls!)       */}
           {/* ======================================================== */}
-          <aside className="lg:col-span-5 xl:col-span-4 w-full bg-[#16171b] border border-zinc-800/80 rounded-none p-5 sm:p-6 shadow-2xl flex flex-col relative lg:h-full lg:overflow-y-auto custom-scrollbar shrink-0 space-y-4">
+          <aside className="portfolio-panel lg:col-span-5 xl:col-span-4 w-full border rounded-2xl lg:rounded-3xl p-5 sm:p-6 flex flex-col relative lg:h-full lg:overflow-y-auto custom-scrollbar shrink-0 space-y-4 overflow-hidden">
             
             {/* Top Glow Accent */}
-            <div className="absolute top-0 inset-x-0 h-28 bg-linear-to-b from-[#6fc844]/15 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute top-0 inset-x-0 h-36 bg-linear-to-b from-[#6fc844]/18 via-emerald-500/5 to-transparent pointer-events-none" />
 
             {/* Top Status */}
             <div>
@@ -159,7 +160,7 @@ export default function DashboardLayout() {
               </div>
 
               {/* Profile Photo */}
-              <div className="relative w-full aspect-square max-w-70 sm:max-w-[320px] lg:max-w-85 xl:max-w-90 mx-auto rounded-2xl sm:rounded-3xl overflow-hidden bg-zinc-900 border border-zinc-800/90 mb-3.5 group shadow-lg">
+              <div className="profile-avatar-frame relative w-full aspect-square sm:aspect-[5/4] md:aspect-[4/3] lg:aspect-square max-w-70 sm:max-w-full lg:max-w-85 xl:max-w-90 mx-auto rounded-2xl sm:rounded-3xl overflow-hidden bg-zinc-900 border border-zinc-800/90 mb-3.5 group">
                 <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent z-10 pointer-events-none" />
                 <Image
                   src="/images/diponkor.png"
@@ -172,7 +173,7 @@ export default function DashboardLayout() {
 
               {/* Name & Typewriter Subtitle */}
               <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white text-center">
-                Diponkor Roy
+                Diponkor <span className="accent-gradient-text">Roy</span>
               </h1>
 
               <div className="mt-1 h-6 flex items-center justify-center">
@@ -191,13 +192,13 @@ export default function DashboardLayout() {
             <div className="space-y-3 pt-1">
               <div className="space-y-2">
                 <ResumeButton
-                  type="download"
-                  className="w-full bg-[#6fc844] hover:bg-[#5eb537]! text-black! font-extrabold py-3! rounded-xl! text-center! transition-all duration-300 shadow-lg shadow-[#6fc844]/25 flex items-center justify-center gap-2 text-xs uppercase tracking-wide cursor-pointer"
+                  type="view"
+                  className="portfolio-cta w-full font-extrabold py-3! rounded-xl! text-center! flex items-center justify-center gap-2 text-xs uppercase tracking-wide cursor-pointer"
                 />
 
                 <button
                   onClick={() => handleTabChange("contact")}
-                  className="w-full bg-[#121316] hover:bg-zinc-900 text-zinc-300 hover:text-white font-bold py-2.5 px-4 rounded-xl text-xs border border-zinc-800 hover:border-zinc-700 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full bg-[#121316] hover:bg-zinc-900 text-zinc-300 hover:text-white font-bold py-2.5 px-4 rounded-xl text-xs border border-zinc-800 hover:border-[#6fc844]/50 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Send size={13} className="text-[#6fc844]" />
                   <span>Contact Me</span>
@@ -235,10 +236,10 @@ export default function DashboardLayout() {
           {/* ======================================================== */}
           {/* RIGHT SIDE: DASHBOARD WORKSPACE (Independent Scroll)     */}
           {/* ======================================================== */}
-          <main className="lg:col-span-7 xl:col-span-8 flex flex-col bg-[#121316] border border-zinc-800/80 rounded-none shadow-2xl overflow-hidden lg:h-full">
+          <main className="portfolio-panel lg:col-span-7 xl:col-span-8 flex flex-col border rounded-2xl lg:rounded-3xl overflow-hidden lg:h-full">
             
             {/* Top Navigation Bar: Pinned & Always Visible on Desktop (Hidden on Small Devices) */}
-            <div className="hidden lg:flex px-4 py-3 sm:px-5 sm:py-3.5 border-b border-zinc-800/80 bg-[#121316]/95 backdrop-blur-md shrink-0 items-center justify-between gap-2 z-20">
+            <div className="hidden lg:flex px-4 py-3 sm:px-5 sm:py-3.5 border-b border-zinc-800/80 bg-[#121316]/90 backdrop-blur-md shrink-0 items-center justify-between gap-2 z-20">
               <nav className="flex items-center gap-1.5 xl:gap-2 flex-wrap xl:flex-nowrap">
                 {navTabs.map((tab) => {
                   const Icon = tab.icon;
@@ -249,8 +250,8 @@ export default function DashboardLayout() {
                       onClick={() => handleTabChange(tab.id)}
                       className={`flex items-center gap-1.5 px-3 xl:px-4 py-1.5 sm:py-2 rounded-full text-[11px] xl:text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer border ${
                         isActive
-                          ? "text-black bg-[#6fc844] border-[#6fc844] shadow-md shadow-[#6fc844]/25 scale-105"
-                          : "text-zinc-400 border-zinc-800/80 hover:text-white hover:border-zinc-700 bg-zinc-900/60"
+                          ? "nav-pill-active scale-[1.03]"
+                          : "text-zinc-400 border-zinc-800/80 hover:text-white hover:border-[#6fc844]/40 bg-zinc-900/60"
                       }`}
                     >
                       <Icon size={13} />

@@ -91,7 +91,7 @@ export default function Navbar() {
                                             {item.isRoute || !isHomePage ? (
                                                 <NextLink
                                                     href={item.path}
-                                                    onClick={() => setMenuOpen(false)}
+
                                                     className={`block text-2xl transition ${isActiveRoute
                                                             ? "text-sky-400 font-semibold"
                                                             : "text-gray-300 hover:text-sky-400"
@@ -128,4 +128,3 @@ export default function Navbar() {
         </>
     );
 }
-

@@ -3,6 +3,7 @@ const education = [
         id: 1000,
         degree: "Bachelor of Science in Agriculture - B.Sc.Ag.(Hons.)",
         institution: "Sher-e-Bangla Agricultural University",
+        institutionUrl: "https://www.sau.edu.bd",
         location: "Dhaka-1207, Bangladesh",
         duration: "2022 - Present",
         description:
@@ -24,7 +25,7 @@ const education = [
         degree: "Complete Web Development (Level-1, Batch-13)",
         institution: "Programming Hero",
         location: "Online (Dhaka, Bangladesh)",
-        duration: "jan, 2026 - Jul, 2026",
+        duration: "jan, 2026 - Aug, 2026",
         description:
             "Enrolled in the intensive Level-1 web development bootcamp to master frontend fundamentals and modern web technologies. Focused on building responsive user interfaces, mastering JavaScript(ES6+), and developing full-stack web applications through hands-on projects, assignments, and problem-solving.",
         subjects: [

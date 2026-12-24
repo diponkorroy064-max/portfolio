@@ -14,7 +14,7 @@ export default function ProjectCard({ project, index = 0, setSelectedProject }) 
             transition={{ duration: 0.5, delay: index * 0.1 }}
             viewport={{ once: true }}
             whileHover={{ y: -6 }}
-            className="bg-[#16171b] rounded-2xl overflow-hidden border border-zinc-800 hover:border-[#6fc844]/60 transition-all duration-300 shadow-xl flex flex-col group w-full h-full relative"
+            className="portfolio-card rounded-2xl overflow-hidden border flex flex-col group w-full h-full relative"
         >
             {/* Top Image Container */}
             <div className="relative w-full aspect-video overflow-hidden bg-zinc-900 border-b border-zinc-800/80">
@@ -24,7 +24,7 @@ export default function ProjectCard({ project, index = 0, setSelectedProject }) 
                     fill
                     className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-[#16171b] via-transparent to-transparent opacity-80 pointer-events-none" />
+                <div className="project-card-scrim absolute inset-0 bg-linear-to-t from-[#16171b] via-transparent to-transparent opacity-80 pointer-events-none" />
 
                 {/* Category Badge */}
                 {project.category && (

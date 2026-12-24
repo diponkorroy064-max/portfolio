@@ -27,16 +27,9 @@ export default function Hero() {
     const [designationIndex, setDesignationIndex] = useState(0);
     const [displayText, setDisplayText] = useState("");
     const [isDeleting, setIsDeleting] = useState(false);
-    const [mounted, setMounted] = useState(false);
 
+    // typewriter effect
     useEffect(() => {
-        setMounted(true);
-    }, []);
-
-    // টাইপরাইটার অ্যানিমেশন ইফেক্ট
-    useEffect(() => {
-        if (!mounted) return;
-
         const currentText = designations[designationIndex];
         let timeout;
 
@@ -53,19 +46,21 @@ export default function Hero() {
                 setDisplayText(currentText.slice(0, displayText.length - 1));
             }, 60);
         } else if (isDeleting && displayText.length === 0) {
-            setIsDeleting(false);
-            setDesignationIndex((prev) => (prev + 1) % designations.length);
+            timeout = setTimeout(() => {
+                setIsDeleting(false);
+                setDesignationIndex((prev) => (prev + 1) % designations.length);
+            }, 300);
         }
 
         return () => clearTimeout(timeout);
-    }, [displayText, isDeleting, designationIndex, mounted]);
+    }, [displayText, isDeleting, designationIndex]);
 
     return (
         <div className="bg-[#0b0c0e] text-white min-h-screen relative overflow-hidden font-sans">
-            {/* ব্যাকগ্রাউন্ডে সূক্ষ্ম সবুজ নিয়ন আভা (Glowing Ambient Effect) */}
+            {/* ambient glow */}
             <div className="absolute top-10 left-1/4 w-125 h-125 bg-[#6fc844]/10 blur-[150px] rounded-full pointer-events-none" />
 
-            {/* ১. শুধুমাত্র মোবাইলের জন্য স্টিকি টপ হেডার (ছবি ৪ অনুযায়ী) */}
+            {/* mobile header */}
             <header className="lg:hidden sticky top-0 z-50 flex items-center justify-between px-5 py-4 bg-[#0e0f12]/90 backdrop-blur-md border-b border-zinc-800/60">
                 <div>
                     <h2 className="text-base font-bold text-white tracking-wide">Diponkor Roy</h2>
@@ -83,26 +78,24 @@ export default function Hero() {
                 </div>
             </header>
 
-            {/* মূল কন্টেইনার (ডেস্কটপে ২ কলাম, মোবাইলে ১ কলাম) */}
+            {/* main content */}
             <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-16">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
-                    {/* ======================================================== */}
-                    {/* বাম পাশের প্রোফাইল কার্ড (Desktop: col-span-5, Mobile: full) */}
-                    {/* ======================================================== */}
+                    {/* Desktop: col-span-5, Mobile: full */}
                     <motion.aside
                         initial={{ opacity: 0, x: -40 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.7 }}
                         className="lg:col-span-5 w-full bg-[#16171b] border border-zinc-800/80 rounded-3xl p-5 sm:p-7 shadow-2xl relative flex flex-col items-center"
                     >
-                        {/* বড় স্ক্রিনে কার্ডের ভেতরের টপ আইকন (হ্যামবার্গার ও সান আইকন) */}
+                        {/* card top accent */}
                         <div className="w-full hidden lg:flex items-center justify-between text-zinc-500 mb-5">
                             <FiMenu className="w-5 h-5 hover:text-white cursor-pointer transition-colors" />
                             <FiSun className="w-5 h-5 hover:text-white cursor-pointer transition-colors" />
                         </div>
 
-                        {/* প্রোফাইল ইমেজ কন্টেইনার */}
+                        {/* profile image container */}
                         <div className="relative w-full aspect-square rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800/70 mb-6 group">
                             <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent z-10 pointer-events-none" />
                             <div className="absolute -top-10 -right-10 w-36 h-36 bg-[#6fc844]/25 blur-3xl rounded-full pointer-events-none" />
@@ -116,12 +109,12 @@ export default function Hero() {
                             />
                         </div>
 
-                        {/* নাম */}
+                        {/* name */}
                         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white text-center">
                             Diponkor Roy
                         </h1>
 
-                        {/* টাইপিং পদবি ও ব্লিংকিং কার্সর */}
+                        {/* typing role */}
                         <div className="mt-2 h-7 flex items-center justify-center">
                             <p className="text-xs sm:text-sm uppercase tracking-widest text-zinc-400 font-medium">
                                 {mounted ? displayText : designations[0]}
@@ -129,12 +122,12 @@ export default function Hero() {
                             </p>
                         </div>
 
-                        {/* সোশ্যাল মিডিয়া লিঙ্কস */}
+                        {/* links */}
                         <div className="mt-5 mb-6 flex justify-center">
                             <SocialLinks />
                         </div>
 
-                        {/* Download CV বাটন (ছবির মতো চওড়া গ্রিন বাটন) */}
+                        {/* Download CV */}
                         <div className="w-full">
                             <ResumeButton
                                 type="download"
@@ -143,16 +136,14 @@ export default function Hero() {
                         </div>
                     </motion.aside>
 
-                    {/* ======================================================== */}
-                    {/* ডান পাশের মূল কনটেন্ট (Desktop: col-span-7, Mobile: full) */}
-                    {/* ======================================================== */}
+                    {/* Desktop: col-span-7, Mobile: full */}
                     <motion.div
                         initial={{ opacity: 0, x: 40 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.7 }}
                         className="lg:col-span-7 flex flex-col justify-center pt-2 lg:pt-4"
                     >
-                        {/* টপ নেভিগেশন পিল বাটনস (ছবি ৩ অনুযায়ী) */}
+                        {/* top nav pills */}
                         <nav className="flex flex-wrap gap-2.5 mb-8 sm:mb-10">
                             {navItems.map((item) => (
                                 <Link
@@ -171,12 +162,12 @@ export default function Hero() {
                             ))}
                         </nav>
 
-                        {/* সাব-হেডিং */}
+                        {/* sub-heading */}
                         <p className="text-zinc-300 text-lg sm:text-xl font-medium tracking-wide flex items-center gap-2">
                             Hello, I&apos;m <span className="text-[#6fc844] font-bold">Diponkor Roy</span>
                         </p>
 
-                        {/* বড় বোল্ড মেইন হেডলাইন (ছবি ৩ এর মতো হাইলাইটেড ক্যাপসুলসহ) */}
+                        {/* main heading */}
                         <h2 className="mt-4 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.15] tracking-tight text-white">
                             Full Stack & MERN Stack{" "}
                             <span className="inline-block bg-[#6fc844] text-black px-3.5 py-0.5 rounded-full font-black text-2xl sm:text-3xl md:text-4xl lg:text-5xl align-middle shadow-md shadow-[#6fc844]/30">
@@ -185,7 +176,7 @@ export default function Hero() {
                             Based in Dhaka, Bangladesh.
                         </h2>
 
-                        {/* বিস্তারিত বিবরণ */}
+                        {/* Description */}
                         <p className="mt-6 text-zinc-400 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl">
                             Passionate MERN Stack Developer with experience building responsive, user-friendly, and scalable web applications using{" "}
                             <span className="text-zinc-200 font-semibold">
@@ -194,7 +185,7 @@ export default function Hero() {
                             . I enjoy transforming complex ideas into clean code and modern digital experiences.
                         </p>
 
-                        {/* অ্যাকশন বাটনস (Hire Me / Contact) */}
+                        {/* action buttons */}
                         <div className="mt-8 flex flex-wrap items-center gap-4">
                             <Link
                                 to="contact"

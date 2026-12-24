@@ -16,16 +16,16 @@ export const bioData = {
     sectionTitleHighlight: "Me",
     greeting: "Hi, I'm",
     name: "Diponkor Roy",
-    role: "Frontend & MERN Stack Developer",
+    role: "Full Stack & MERN Stack Developer",
     paragraphs: [
         {
             prefix: "I am a passionate",
-            highlightRole: "Frontend & MERN Stack Developer",
+            highlightRole: "Full Stack & MERN Stack Developer",
             middle: "who loves crafting clean, modern, and user-centric web applications. My core stack includes",
-            highlightStack: "React.js, Next.js, Node.js, Express.js, MongoDB, and Tailwind CSS.",
+            highlightStack: "React.js, Next.js, Nest.js, Node.js, Express.js, PostgreSQL, MongoDB, and Tailwind CSS.",
         },
         {
-            text: "From architecting role-based dashboards and integrating REST APIs to optimizing performance and polishing micro-interactions, I continuously strive to build impactful digital solutions that make everyday workflows seamless.",
+            text: "From architecting Modular based backend setup, Role-based dashboards & Integrating REST APIs to optimizing performance and Polishing micro-interactions, I continuously strive to build impactful digital solutions that make everyday workflows seamless.",
         },
     ],
     academicCallout: {
@@ -33,8 +33,10 @@ export const bioData = {
         tag: "Academic Insight & Mindset",
         prefix: "My academic background in",
         institution: "Agriculture at Sher-e-Bangla Agricultural University",
+        universityName: "Sher-e-Bangla Agricultural University",
+        institutionUrl: "https://www.sau.edu.bd",
         suffix:
-            "has deeply nurtured my analytical thinking, research discipline, and problem-solving mindset—enabling me to approach software engineering with a structured, real-world perspective.",
+            "has deeply nurtured my analytical thinking, research discipline, and problem-solving mindset-enabling me to approach software engineering with a structured, real-world perspective.",
     },
 };
 

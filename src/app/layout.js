@@ -41,7 +41,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className="h-full antialiased scroll-smooth" suppressHydrationWarning>
-      <body className="min-h-full bg-[#0e0f12] text-white transition-colors duration-300">
+      <body
+        className="min-h-full transition-colors duration-300"
+        suppressHydrationWarning
+      >
         <ThemeProvider defaultTheme="dark">
           {children}
           <Toaster richColors position="bottom-right" />

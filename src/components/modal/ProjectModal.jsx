@@ -7,8 +7,6 @@ import { ExternalLink, X } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
 export default function ProjectModal({ project, onClose }) {
-    if (!project) return null;
-
     // Prevent background scrolling when modal is open & handle Escape key
     useEffect(() => {
         document.body.style.overflow = "hidden";
@@ -23,6 +21,9 @@ export default function ProjectModal({ project, onClose }) {
         };
     }, [onClose]);
 
+    // Early return must come AFTER all hooks (Rules of Hooks)
+    if (!project) return null;
+
     return (
         <div
             onClick={onClose}
@@ -33,7 +34,7 @@ export default function ProjectModal({ project, onClose }) {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
                 onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside
-                className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#16171b] border border-zinc-800 rounded-3xl p-6 md:p-8 text-white shadow-2xl"
+                className="portfolio-panel relative w-full max-w-3xl max-h-[90vh] overflow-y-auto custom-scrollbar border rounded-3xl p-6 md:p-8 text-white"
             >
                 {/* Close Button */}
                 <button

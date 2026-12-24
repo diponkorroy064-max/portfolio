@@ -27,7 +27,7 @@ export default function Skills() {
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.4, delay: index * 0.1 }}
                         viewport={{ once: true }}
-                        className="bg-[#16171b] rounded-2xl p-6 border border-zinc-800/80 hover:border-zinc-700 transition-colors shadow-lg flex flex-col justify-between"
+                        className="portfolio-card rounded-2xl p-6 border flex flex-col justify-between"
                     >
                         <div>
                             <div className="flex items-center justify-between pb-3 mb-5 border-b border-zinc-800">

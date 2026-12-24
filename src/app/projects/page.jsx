@@ -24,7 +24,7 @@ export default function ProjectsPage() {
             );
 
     return (
-        <main className="min-h-screen bg-[#0e0f12] text-white pt-20 pb-20 px-5 sm:px-8 md:px-12 lg:px-16 selection:bg-[#6fc844] selection:text-black">
+        <main className="portfolio-bg min-h-screen pt-16 sm:pt-20 pb-20 px-5 sm:px-8 md:px-12 lg:px-16 selection:bg-[#6fc844] selection:text-black">
             <div className="max-w-7xl mx-auto">
                 {/* Back to Home & Theme Toggle Bar */}
                 <div className="mb-8 flex items-center justify-between">
@@ -49,8 +49,8 @@ export default function ProjectsPage() {
                         <Folder className="w-3.5 h-3.5" />
                         <span>All Works</span>
                     </div>
-                    <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight">
-                        Featured <span className="text-[#6fc844]">Projects</span>
+                    <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white">
+                        Featured <span className="accent-gradient-text">Projects</span>
                     </h1>
                     <p className="mt-4 text-zinc-400 text-sm sm:text-base leading-relaxed">
                         A curated archive of full-stack, frontend, and modern web applications built using Next.js, React, Node.js, and MongoDB.
@@ -65,8 +65,8 @@ export default function ProjectsPage() {
                             onClick={() => setSelectedCategory(category)}
                             className={`px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer border ${
                                 selectedCategory === category
-                                    ? "bg-[#6fc844] text-black border-[#6fc844] shadow-md shadow-[#6fc844]/25"
-                                    : "bg-[#16171b] text-zinc-400 border-zinc-800 hover:border-zinc-700 hover:text-white"
+                                    ? "nav-pill-active"
+                                    : "bg-[#16171b] text-zinc-400 border-zinc-800 hover:border-[#6fc844]/40 hover:text-white"
                             }`}
                         >
                             {category}
@@ -103,7 +103,7 @@ export default function ProjectsPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
-                    className="mt-20 p-8 sm:p-12 rounded-3xl bg-[#16171b] border border-zinc-800/80 text-center relative overflow-hidden shadow-2xl"
+                    className="portfolio-panel mt-20 p-8 sm:p-12 rounded-3xl border text-center relative overflow-hidden"
                 >
                     <div className="relative z-10 max-w-2xl mx-auto">
                         <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-3">
@@ -117,7 +117,7 @@ export default function ProjectsPage() {
                             href="https://mail.google.com/mail/?view=cm&fs=1&to=diponkorroy064@gmail.com"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-[#6fc844] hover:bg-[#5eb537] text-black font-extrabold text-xs sm:text-sm tracking-wide transition-all duration-300 shadow-lg shadow-[#6fc844]/25"
+                            className="portfolio-cta inline-flex items-center justify-center px-8 py-3.5 rounded-xl font-extrabold text-xs sm:text-sm tracking-wide"
                         >
                             Let&#39;s Talk
                         </Link>

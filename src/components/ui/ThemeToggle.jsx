@@ -1,45 +1,57 @@
 "use client";
 import { useTheme } from "@/providers/ThemeProvider";
 import { Sun, Moon } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function ThemeToggle({ className = "", size = 18 }) {
   const { theme, toggleTheme, mounted } = useTheme();
 
+  // Same footprint as the real button so nothing shifts on hydration
   if (!mounted) {
     return (
-      <div
-        className={`w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center opacity-70 ${className}`}
+      <span
+        aria-hidden="true"
+        className={`theme-toggle theme-toggle--dark opacity-60 ${className}`}
       >
-        <Sun size={size} className="text-zinc-400" />
-      </div>
+        <Sun size={size} />
+      </span>
     );
   }
 
   const isDark = theme === "dark";
+  const label = isDark ? "Switch to light mode" : "Switch to dark mode";
 
   return (
     <motion.button
-      whileHover={{ scale: 1.08 }}
-      whileTap={{ scale: 0.92 }}
+      type="button"
       onClick={toggleTheme}
-      aria-label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
-      title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
-      className={`relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#121316] border border-zinc-800 hover:border-[#6fc844] flex items-center justify-center text-zinc-400 hover:text-[#6fc844] hover:shadow-lg hover:shadow-[#6fc844]/20 transition-all duration-300 cursor-pointer ${className}`}
+      whileHover={{ scale: 1.08 }}
+      whileTap={{ scale: 0.88, rotate: -8 }}
+      aria-label={label}
+      title={label}
+      className={`theme-toggle ${isDark ? "theme-toggle--dark" : "theme-toggle--light"} ${className}`}
     >
-      <motion.div
-        key={theme}
-        initial={{ rotate: -90, opacity: 0, scale: 0.8 }}
-        animate={{ rotate: 0, opacity: 1, scale: 1 }}
-        exit={{ rotate: 90, opacity: 0, scale: 0.8 }}
-        transition={{ duration: 0.25 }}
-      >
-        {isDark ? (
-          <Sun size={size} className="text-yellow-400 hover:text-yellow-300" />
-        ) : (
-          <Moon size={size} className="text-indigo-600 hover:text-indigo-700" />
-        )}
-      </motion.div>
+      {/* Twinkling stars (visible in light mode around the moon) */}
+      <span className="theme-toggle__star theme-toggle__star--1" aria-hidden="true" />
+      <span className="theme-toggle__star theme-toggle__star--2" aria-hidden="true" />
+      <span className="theme-toggle__star theme-toggle__star--3" aria-hidden="true" />
+
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={theme}
+          className="relative z-10 flex items-center justify-center"
+          initial={{ y: 14, rotate: -90, scale: 0.4, opacity: 0 }}
+          animate={{ y: 0, rotate: 0, scale: 1, opacity: 1 }}
+          exit={{ y: -14, rotate: 90, scale: 0.4, opacity: 0 }}
+          transition={{ type: "spring", stiffness: 420, damping: 22 }}
+        >
+          {isDark ? (
+            <Sun size={size} strokeWidth={2.2} className="theme-toggle__sun" />
+          ) : (
+            <Moon size={size} strokeWidth={2.2} fill="currentColor" className="theme-toggle__moon" />
+          )}
+        </motion.span>
+      </AnimatePresence>
     </motion.button>
   );
 }

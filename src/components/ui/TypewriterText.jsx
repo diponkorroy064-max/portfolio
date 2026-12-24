@@ -16,15 +16,8 @@ export default function TypewriterText({
   const [titleIndex, setTitleIndex] = useState(0);
   const [displayText, setDisplayText] = useState(titles[0] || "");
   const [isDeleting, setIsDeleting] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!isMounted) return;
-
     const currentTitle = titles[titleIndex] || "";
     let timer;
 
@@ -41,12 +34,14 @@ export default function TypewriterText({
         setDisplayText(currentTitle.slice(0, displayText.length - 1));
       }, 50);
     } else if (isDeleting && displayText.length === 0) {
-      setIsDeleting(false);
-      setTitleIndex((prev) => (prev + 1) % titles.length);
+      timer = setTimeout(() => {
+        setIsDeleting(false);
+        setTitleIndex((prev) => (prev + 1) % titles.length);
+      }, 300);
     }
 
     return () => clearTimeout(timer);
-  }, [displayText, isDeleting, titleIndex, isMounted, titles]);
+  }, [displayText, isDeleting, titleIndex, titles]);
 
   return (
     <span className={`inline-flex items-center ${className}`}>

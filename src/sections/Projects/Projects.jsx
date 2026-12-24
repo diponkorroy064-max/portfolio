@@ -46,8 +46,8 @@ export default function Projects() {
                             onClick={() => setSelectedCategory(cat)}
                             className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer border ${
                                 isActive
-                                    ? "bg-[#6fc844] text-black border-[#6fc844] shadow-md shadow-[#6fc844]/20"
-                                    : "bg-[#16171b] text-zinc-400 border-zinc-800 hover:text-white hover:border-zinc-700"
+                                    ? "nav-pill-active"
+                                    : "bg-[#16171b] text-zinc-400 border-zinc-800 hover:text-white hover:border-[#6fc844]/40"
                             }`}
                         >
                             {cat}

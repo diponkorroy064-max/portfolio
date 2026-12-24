@@ -27,9 +27,10 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
                 viewport={{ once: true }}
-                className="bg-[#16171b] border border-zinc-800/80 rounded-2xl p-6 sm:p-8 relative overflow-hidden group shadow-xl"
+                className="portfolio-card border rounded-2xl p-6 sm:p-8 relative overflow-hidden group"
             >
-                <div className="absolute top-0 right-0 w-48 h-48 bg-[#6fc844]/5 blur-3xl rounded-full pointer-events-none" />
+                <div className="absolute -top-12 -right-12 w-56 h-56 bg-[#6fc844]/10 blur-3xl rounded-full pointer-events-none" />
+                <div className="absolute -bottom-12 -left-12 w-48 h-48 bg-cyan-400/10 blur-3xl rounded-full pointer-events-none" />
 
                 <h3 className="text-xl sm:text-2xl font-bold text-white">
                     {bio.greeting} <span className="text-[#6fc844]">{bio.name}</span> 👋
@@ -60,9 +61,25 @@ export default function About() {
                                 </div>
                                 <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal">
                                     {bio.academicCallout.prefix}{" "}
-                                    <span className="font-bold text-[#6fc844] about-callout-uni">
-                                        {bio.academicCallout.institution}
-                                    </span>{" "}
+                                    {bio.academicCallout.institutionUrl && bio.academicCallout.universityName ? (
+                                        <>
+                                            <span className="font-bold text-[#6fc844] about-callout-uni">
+                                                {bio.academicCallout.institution.replace(bio.academicCallout.universityName, "")}
+                                            </span>
+                                            <a
+                                                href={bio.academicCallout.institutionUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="font-bold text-[#6fc844] about-callout-uni underline decoration-[#6fc844]/50 underline-offset-4 hover:decoration-[#6fc844] hover:opacity-85 transition-all"
+                                            >
+                                                {bio.academicCallout.universityName}
+                                            </a>
+                                        </>
+                                    ) : (
+                                        <span className="font-bold text-[#6fc844] about-callout-uni">
+                                            {bio.academicCallout.institution}
+                                        </span>
+                                    )}{" "}
                                     {bio.academicCallout.suffix}
                                 </p>
                             </div>
@@ -101,8 +118,8 @@ export default function About() {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.4, delay: index * 0.1 }}
                                 viewport={{ once: true }}
-                                whileHover={{ y: -4 }}
-                                className="bg-[#16171b] border border-zinc-800/80 hover:border-[#6fc844]/50 rounded-2xl p-6 transition-all duration-300 shadow-lg group"
+                                whileHover={{ y: -5 }}
+                                className="portfolio-card border rounded-2xl p-6 group"
                             >
                                 <div className="p-3 w-fit rounded-xl bg-[#121316] border border-zinc-800 group-hover:border-[#6fc844]/40 transition-colors mb-4">
                                     <ServiceIcon className="w-8 h-8 text-[#6fc844]" />
@@ -130,10 +147,11 @@ export default function About() {
                             whileInView={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.3, delay: index * 0.08 }}
                             viewport={{ once: true }}
-                            className="bg-[#16171b] border border-zinc-800/80 rounded-2xl p-4 sm:p-5 text-center flex flex-col items-center justify-center hover:border-zinc-700 transition-colors"
+                            whileHover={{ y: -4, scale: 1.02 }}
+                            className="portfolio-card border rounded-2xl p-4 sm:p-5 text-center flex flex-col items-center justify-center group"
                         >
-                            <FactIcon className="w-5 h-5 text-[#6fc844] mb-2" />
-                            <h4 className="text-2xl sm:text-3xl font-extrabold text-white">
+                            <FactIcon className="w-5 h-5 text-[#6fc844] mb-2 group-hover:scale-110 transition-transform" />
+                            <h4 className="text-2xl sm:text-3xl font-extrabold accent-gradient-text">
                                 {fact.number}
                             </h4>
                             <p className="text-[11px] sm:text-xs text-zinc-400 mt-1 font-medium">

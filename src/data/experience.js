@@ -47,6 +47,7 @@ export const proficiencyBars = [
     { skill: "Tailwind CSS & Modern UI", percentage: 95 },
     { skill: "JavaScript (ES6+) & TypeScript", percentage: 90 },
     { skill: "Node.js & Express.js", percentage: 88 },
-    { skill: "MongoDB & Database Modeling", percentage: 85 },
+    { skill: "Nest.js", percentage: 85 },
+    { skill: "PostgreSQL & Database Modeling", percentage: 85 },
     { skill: "Git, GitHub & Deployment", percentage: 90 },
 ];
